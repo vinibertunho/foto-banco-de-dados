@@ -1,5 +1,4 @@
 import htmlPdf from 'html-pdf-node';
-// html-pdf-node é uma biblioteca que converte HTML em PDF usando o mecanismo do Chrome, garantindo alta qualidade e compatibilidade com CSS moderno
 import fs from 'fs';
 
 export async function gerarPdfAluno(aluno) {
@@ -7,9 +6,7 @@ export async function gerarPdfAluno(aluno) {
 
     if (aluno.foto) {
         const base64 = fs.readFileSync(aluno.foto).toString('base64');
-        // base64 é um formato de codificação que representa dados binários (como imagens) em texto
         fotoHtml = `<img src="data:image/jpeg;base64,${base64}" width="120"/>`;
-        // data:image/jpeg;base64, é um formato de URL que permite incorporar diretamente a imagem codificada em base64 no HTML
     }
 
     const html = `
@@ -44,7 +41,7 @@ export async function gerarPdfTodos(alunos) {
     const html = `
     <h1 style="text-align: center;">Relatório de Alunos</h1>
 
-    <table border="1" cellspacing="0" cellpadding="8">
+    <table border="1" cellspacing="0" cellspacing="8">
         <tr>
             <th>Nome</th>
             <th>Escola</th>
@@ -53,8 +50,7 @@ export async function gerarPdfTodos(alunos) {
         </tr>
         ${linhas}
     </table>
-        <p>Total: ${alunos.length} alunos</p>
-    `;
+    <p>Total: ${alunos.length} alunos</p>`;
 
     return htmlPdf.generatePdf({ content: html }, { format: 'A4' });
 }

@@ -13,10 +13,10 @@ export const criar = async (req, res) => {
         const aluno = new AlunoModel({ nome, escola, turma, foto });
         const data = await aluno.criar();
 
-        res.status(201).json({ message: 'Registro criado com sucesso!', data });
+        res.status(201).json({ message: 'Aluno criado com sucesso!', data });
     } catch (error) {
         console.error('Erro ao criar:', error);
-        res.status(500).json({ error: 'Erro interno ao salvar o registro.' });
+        res.status(500).json({ error: 'Erro interno ao salvar o aluno.' });
     }
 };
 
@@ -25,13 +25,13 @@ export const buscarTodos = async (req, res) => {
         const registros = await AlunoModel.buscarTodos(req.query);
 
         if (!registros || registros.length === 0) {
-            return res.status(200).json({ message: 'Nenhum registro encontrado.' });
+            return res.status(200).json({ message: 'Nenhum aluno encontrado.' });
         }
 
         res.json(registros);
     } catch (error) {
         console.error('Erro ao buscar:', error);
-        res.status(500).json({ error: 'Erro ao buscar registros.' });
+        res.status(500).json({ error: 'Erro ao buscar alunos.' });
     }
 };
 
@@ -46,13 +46,13 @@ export const buscarPorId = async (req, res) => {
         const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
-            return res.status(404).json({ error: 'Registro não encontrado.' });
+            return res.status(404).json({ error: 'Aluno não encontrado.' });
         }
 
         res.json({ data: aluno });
     } catch (error) {
         console.error('Erro ao buscar:', error);
-        res.status(500).json({ error: 'Erro ao buscar registro.' });
+        res.status(500).json({ error: 'Erro ao buscar aluno.' });
     }
 };
 
@@ -69,17 +69,20 @@ export const atualizar = async (req, res) => {
         const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
-            return res.status(404).json({ error: 'Registro não encontrado para atualizar.' });
+            return res.status(404).json({ error: 'Aluno não encontrado para atualizar.' });
         }
 
         if (req.body.nome !== undefined) aluno.nome = req.body.nome;
+        if (req.body.escola !== undefined) aluno.escola = req.body.escola;
+        if (req.body.turma !== undefined) aluno.turma = req.body.turma;
+        if (req.body.foto !== undefined) aluno.foto = req.body.foto;
 
         const data = await aluno.atualizar();
 
-        res.json({ message: `O registro "${data.nome}" foi atualizado com sucesso!`, data });
+        res.json({ message: `O aluno "${data.nome}" foi atualizado com sucesso!`, data });
     } catch (error) {
         console.error('Erro ao atualizar:', error);
-        res.status(500).json({ error: 'Erro ao atualizar registro.' });
+        res.status(500).json({ error: 'Erro ao atualizar aluno.' });
     }
 };
 
@@ -92,17 +95,14 @@ export const deletar = async (req, res) => {
         const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
-            return res.status(404).json({ error: 'Registro não encontrado para deletar.' });
+            return res.status(404).json({ error: 'Aluno não encontrado para deletar.' });
         }
 
         await aluno.deletar();
 
-        res.json({
-            message: `O registro "${aluno.nome}" foi deletado com sucesso!`,
-            deletado: aluno,
-        });
+        res.json({ message: `O aluno "${aluno.nome}" foi deletado com sucesso!`, deletado: aluno });
     } catch (error) {
         console.error('Erro ao deletar:', error);
-        res.status(500).json({ error: 'Erro ao deletar registro.' });
+        res.status(500).json({ error: 'Erro ao deletar aluno.' });
     }
 };

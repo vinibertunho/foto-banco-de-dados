@@ -13,6 +13,7 @@ const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, UPLOADS_DIR),
     filename: (req, file, cb) => {
         const ext = path.extname(file.originalname);
+        // Adicionada a crase para o template string funcionar
         cb(null, `aluno_${req.params.id}_${Date.now()}${ext}`);
     },
 });
@@ -20,7 +21,7 @@ const storage = multer.diskStorage({
 export const upload = multer({ storage });
 
 export async function processarFoto(filePath) {
-    const processado = await sharp(fs.readeFileSync(filePath))
+    const processado = await sharp(fs.readFileSync(filePath))
         .resize({
             width: 800,
             withoutEnlargement: true,

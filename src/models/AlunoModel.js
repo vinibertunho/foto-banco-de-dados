@@ -1,7 +1,7 @@
 import prisma from '../utils/prismaClient.js';
 
 export default class AlunoModel {
-    constructor({ id = null, nome = null, escola = true, turma = null, foto = null } = {}) {
+    constructor({ id = null, nome, escola = null, turma = null, foto = null } = {}) {
         this.id = id;
         this.nome = nome;
         this.escola = escola;
@@ -35,17 +35,14 @@ export default class AlunoModel {
         const where = {};
 
         if (filtros.nome) where.nome = { contains: filtros.nome, mode: 'insensitive' };
-        if (filtros.escola !== undefined) where.escola = filtros.estado === 'true';
-        if (filtros.turma !== undefined)
-            where.turma = { contains: filtros.turma, mode: 'insensitive' };
-        if (filtros.foto !== undefined)
-            where.foto = { contains: filtros.foto, mode: 'insensitive' };
+        if (filtros.escola) where.escola = { contains: filtros.escola, mode: 'insensitive' };
+        if (filtros.turma) where.turma = { contains: filtros.turma, mode: 'insensitive' };
 
-        return prisma.aluno.findMany({ where });
+        return prisma.aluno.findMany({ where, orderBy: { id: 'asc' } });
     }
 
     static async buscarPorId(id) {
-        const data = await prisma.aluno.findUnique({ where: { id } });
+        const data = await prisma.aluno.findUnique({ where: { id: Number(id) } });
         if (!data) return null;
         return new AlunoModel(data);
     }
